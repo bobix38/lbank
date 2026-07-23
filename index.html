@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Л-Банк — Совершенство в каждом клике</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #7b1fa2;
+            --primary-light: #9c27b0;
+            --primary-dark: #4a148c;
+            --accent: #d500f9;
+            --gradient-primary: linear-gradient(135deg, #7b1fa2 0%, #4a148c 100%);
+            --gradient-card: linear-gradient(135deg, #8e24aa 0%, #311b92 100%);
+            --bg-color: #0d0b14;
+            --surface-color: #161224;
+            --surface-card: #1f1a30;
+            --surface-hover: #2a2340;
+            --text-main: #ffffff;
+            --text-muted: #a6a0bf;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --shadow-glow: 0 10px 30px rgba(123, 31, 162, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Шапка и Навигация --- */
+        header {
+            background: rgba(22, 18, 36, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 24px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: var(--gradient-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-container {
+            position: relative;
+        }
+
+        .menu-btn {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            background: rgba(26, 21, 42, 0.95);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            width: 220px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(123, 31, 162, 0.2);
+            color: var(--text-main);
+        }
+
+        .dropdown-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* --- Основной Контейнер --- */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page-view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Слайдер Баннеров --- */
+        .banner-slider-container {
+            margin-bottom: 48px;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .hero-banner {
+            min-width: 100%;
+            position: relative;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            padding: 48px;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(13, 11, 20, 0.92) 0%, rgba(13, 11, 20, 0.6) 60%, rgba(13, 11, 20, 0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-banner.banner-sber {
+            background-image: url('kartina1.jpg'), url('kartina1.png'), linear-gradient(135deg, #1f1135 0%, #0d1e38 100%);
+        }
+
+        .hero-banner.banner-kids {
+            background-image: url('kartina2.jpg'), url('kartina2.png'), linear-gradient(135deg, #2b0f3a 0%, #171033 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 550px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(213, 0, 249, 0.2);
+            border: 1px solid rgba(213, 0, 249, 0.4);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 24px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            width: 32px;
+            border-radius: 6px;
+        }
+
+        /* --- Заголовки Секций --- */
+        .section-header {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        /* --- Карточки и Сетка --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(123, 31, 162, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            background: var(--surface-hover);
+        }
+
+        .card-image-wrap {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .card-image-wrap img {
+            transform: scale(1.05);
+        }
+
+        .card-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .badge-dev {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 152, 0, 0.15);
+            color: #ff9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* --- Кнопки --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 35px rgba(123, 31, 162, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .btn-disabled {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: rgba(255, 255, 255, 0.3) !important;
+            border: 1px solid transparent !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* --- Формы --- */
+        .form-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            max-width: 520px;
+            margin: 20px auto 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.2);
+        }
+
+        .info-box {
+            background: rgba(123, 31, 162, 0.12);
+            border: 1px solid rgba(123, 31, 162, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #e1bee7;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        /* --- Виртуальная Карта --- */
+        .virtual-card-preview {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            padding: 28px;
+            aspect-ratio: 1.586/1;
+            width: 100%;
+            max-width: 380px;
+            margin: 24px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .virtual-card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-brand {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .card-chip {
+            width: 44px;
+            height: 32px;
+            background: linear-gradient(135deg, #ffe082 0%, #ffb300 100%);
+            border-radius: 6px;
+        }
+
+        .card-number {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-holder-name {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            background: var(--surface-color);
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner {
+                padding: 32px 24px;
+                min-height: 320px;
+            }
+            .hero-title {
+                font-size: 28px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="navigateTo('home-view')">
+                <div class="logo-badge">Л</div>
+                <span>Л-Банк</span>
+            </div>
+
+            <div class="nav-actions">
+                <div class="menu-container">
+                    <button class="menu-btn" onclick="toggleMenu()" aria-label="Меню">⋮</button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <button class="dropdown-item" onclick="navigateTo('home-view')">
+                            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                            Главная
+                        </button>
+                        <button class="dropdown-item" onclick="navigateTo('acquiring-view')">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                            Эквайринг
+                        </button>
+                        <button class="dropdown-item" onclick="navigateTo('kids-view')">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            Детская карта
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <section id="home-view" class="page-view active">
+            
+            <!-- Слайдер Баннеров -->
+            <div class="banner-slider-container">
+                <div class="slider-wrapper" id="sliderWrapper">
+                    
+                    <!-- Баннер 1: Сбер Эквайринг -->
+                    <div class="hero-banner banner-sber">
+                        <div class="hero-content">
+                            <span class="hero-badge">Бизнес-партнерство</span>
+                            <h1 class="hero-title">Эквайринг от Сбера в Л-Банке</h1>
+                            <p class="hero-desc">Подключайте современный эквайринг для вашего бизнеса с быстрыми выплатами и низкой комиссией.</p>
+                            <button class="btn btn-primary" onclick="navigateTo('sber-form-view')">Подробнее</button>
+                        </div>
+                    </div>
+
+                    <!-- Баннер 2: Детская карта -->
+                    <div class="hero-banner banner-kids">
+                        <div class="hero-content">
+                            <span class="hero-badge">Специальное предложение</span>
+                            <h1 class="hero-title">Оформите детскую карту с выгодой и кэшбэком</h1>
+                            <p class="hero-desc">Первая личная карта вашего ребенка. Удобный контроль расходов, уроки финансовой грамотности и повышенный кэшбэк.</p>
+                            <button class="btn btn-primary" onclick="openCardForm('Детская карта')">Оформить</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-dot active" onclick="goToSlide(0)"></button>
+                    <button class="slider-dot" onclick="goToSlide(1)"></button>
+                </div>
+            </div>
+
+            <!-- Каталог Карт -->
+            <div class="section-header">
+                <h2 class="section-title">Оформление дебетовых карт</h2>
+                <p class="section-subtitle">Выберите индивидуальный дизайн для вашей повседневной виртуальной карты</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Крутая -->
+                <div class="product-card">
+                    <div>
+                        <div class="card-image-wrap">
+                            <img src="kruto.jpg" alt="Крутой дизайн" onerror="this.src='https://via.placeholder.com/500x300?text=kruto.jpg'">
+                        </div>
+                        <div class="card-info">
+                            <h3>Крутой дизайн</h3>
+                            <p>Яркий и стильный вариант для тех, кто любит выделяться. Премиальный вид в приложении.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="openCardForm('Крутая карта')">Оформить</button>
+                </div>
+
+                <!-- Классическая -->
+                <div class="product-card">
+                    <div>
+                        <div class="card-image-wrap">
+                            <img src="classic.jpg" alt="Классический дизайн" onerror="this.src='https://via.placeholder.com/500x300?text=classic.jpg'">
+                        </div>
+                        <div class="card-info">
+                            <h3>Классический дизайн</h3>
+                            <p>Строгий элегантный минимализм. Идеальное решение для повседневных расчетов и накоплений.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="openCardForm('Классическая карта')">Оформить</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ДЕТСКАЯ КАРТА -->
+        <section id="kids-view" class="page-view">
+            <div class="section-header" style="text-align: center;">
+                <h2 class="section-title">Детская карта Л-Банка</h2>
+                <p class="section-subtitle">Безопасный старт в мир финансов под вашим чутким контролем</p>
+            </div>
+
+            <div style="max-width: 480px; margin: 0 auto;">
+                <div class="product-card">
+                    <div class="card-image-wrap" style="height: 240px;">
+                        <img src="kids.jpg" alt="Детская карта" onerror="this.src='https://via.placeholder.com/500x300?text=kids.jpg'">
+                    </div>
+                    <div class="card-info">
+                        <h3>Детская карта</h3>
+                        <p>Обучайте ребенка обращению с деньгами. Удобное приложение, лимиты на покупки и специальный детские категории кэшбэка.</p>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="openCardForm('Детская карта')">Оформить карту</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКВАЙРИНГ -->
+        <section id="acquiring-view" class="page-view">
+            <div class="section-header" style="text-align: center;">
+                <h2 class="section-title">Эквайринг для бизнеса</h2>
+                <p class="section-subtitle">Принимайте платежи с карт и по QR-коду с максимальной выгодой</p>
+            </div>
+
+            <div style="max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- 1. Эквайринг Л-Банка (В разработке) -->
+                <div class="product-card">
+                    <span class="badge-dev">В разработке</span>
+                    <div class="card-image-wrap">
+                        <img src="terminal.jpg" alt="Эквайринг Л-Банка" onerror="this.src='https://via.placeholder.com/500x300?text=terminal.jpg'">
+                    </div>
+                    <div class="card-info">
+                        <h3>Эквайринг от Л-Банка</h3>
+                        <p>Наш собственный сервис торгового и онлайн-эквайринга с рекордно низкими ставками. В данный момент сервис находится в процессе тестирования.</p>
+                    </div>
+                    <button class="btn btn-disabled btn-block" disabled>В разработке</button>
+                </div>
+
+                <!-- 2. Эквайринг Сбера (Снизу Л-Банка) -->
+                <div class="product-card">
+                    <div class="card-image-wrap">
+                        <img src="sber.jpg" alt="Эквайринг от Сбера" onerror="this.src='https://via.placeholder.com/500x300?text=sber.jpg'">
+                    </div>
+                    <div class="card-info">
+                        <h3>Эквайринг от Сбера</h3>
+                        <p>Проверенное решение от нашего партнера. Быстрое подключение оборудования и мгновенный прием платежей.</p>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="navigateTo('sber-form-view')">Оформить</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ФОРМА ВЫПУСКА КАРТЫ -->
+        <section id="card-form-view" class="page-view">
+            <div class="form-card">
+                <h2 class="section-title" id="cardFormTitle" style="margin-bottom: 12px; text-align: center;">Оформление карты</h2>
+                
+                <div class="info-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <div>Выпуск пластиковых карт находится в разработке. Сейчас вы моментально оформляете виртуальную карту для покупок.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardName">ФИО Держателя</label>
+                    <input type="text" id="cardName" class="form-control" placeholder="Иванов Иван Иванович" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardPhone">Номер телефона</label>
+                    <input type="tel" id="cardPhone" class="form-control" placeholder="+7 (999) 000-00-00">
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="generateCard()">Выпустить виртуальную карту</button>
+            </div>
+        </section>
+
+        <!-- РЕЗУЛЬТАТ ВЫПУСКА КАРТЫ -->
+        <section id="card-result-view" class="page-view">
+            <div class="form-card" style="text-align: center;">
+                <h2 class="section-title" style="color: #4caf50;">Карта успешно выпущена!</h2>
+                <p style="color: var(--text-muted); margin-top: 8px;">Ваша виртуальная карта Л-Банка готова к использованию</p>
+
+                <div class="virtual-card-preview">
+                    <div class="card-top">
+                        <div class="card-brand">Л-БАНК</div>
+                        <div class="card-chip"></div>
+                    </div>
+                    <div class="card-number" id="cardNumberDisplay">2403 •••• •••• ••••</div>
+                    <div class="card-bottom">
+                        <div>
+                            <div style="font-size: 10px; opacity: 0.7;">ВЛАДЕЛЕЦ</div>
+                            <div class="card-holder-name" id="cardHolderDisplay">ИВАН ИВАНОВ</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 10px; opacity: 0.7;">СРОК</div>
+                            <div style="font-size: 14px; font-weight: 600;">07/31</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary btn-block" onclick="navigateTo('home-view')">На главную</button>
+            </div>
+        </section>
+
+        <!-- ФОРМА СБЕР ЭКВАЙРИНГА -->
+        <section id="sber-form-view" class="page-view">
+            <div class="form-card">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 8px;">Заявка на Эквайринг (Сбер)</h2>
+                <p style="color: var(--text-muted); text-align: center; font-size: 14px; margin-bottom: 24px;">Заполните данные вашей организации для перехода на страницу оформления партнера</p>
+
+                <div class="form-group">
+                    <label for="sberInn">ИНН Организации / ИП</label>
+                    <input type="text" id="sberInn" class="form-control" placeholder="10 или 12 цифр ИНН" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sberPhone">Контактный телефон</label>
+                    <input type="tel" id="sberPhone" class="form-control" placeholder="+7 (999) 000-00-00" required>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="submitSberForm()">Перейти к оформлению</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p>© 2026 АО «Л-Банк». Все права защищены. Генеральная лицензия Банка России № 2403.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Ссылка перенаправления для Сбер Эквайринга
+        const SBER_REDIRECT_URL = "https://www.sberbank.com/ru/s_m_business/bankingservice/acquiring";
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Логика слайдера
+        function goToSlide(index) {
+            currentSlide = index;
+            const wrapper = document.getElementById("sliderWrapper");
+            const dots = document.querySelectorAll(".slider-dot");
+            
+            wrapper.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === index);
+            });
+        }
+
+        function startAutoSlider() {
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % 2;
+                goToSlide(currentSlide);
+            }, 6000);
+        }
+
+        // Меню три точки
+        function toggleMenu() {
+            document.getElementById("dropdownMenu").classList.toggle("active");
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById("dropdownMenu");
+            const btn = document.querySelector(".menu-btn");
+            if (menu && !menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove("active");
+            }
+        });
+
+        // Навигация
+        function navigateTo(viewId) {
+            const views = document.querySelectorAll('.page-view');
+            
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            setTimeout(() => {
+                const targetView = document.getElementById(viewId);
+                if (targetView) {
+                    targetView.classList.add('active');
+                }
+            }, 50);
+
+            document.getElementById("dropdownMenu").classList.remove("active");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCardForm(cardType) {
+            document.getElementById("cardFormTitle").innerText = `Оформление: ${cardType}`;
+            navigateTo('card-form-view');
+        }
+
+        // Генерация виртуальной карты (начинается с 2403)
+        function generateCard() {
+            const nameInput = document.getElementById("cardName").value.trim();
+            if (!nameInput) {
+                alert("Пожалуйста, укажите ваше ФИО.");
+                return;
+            }
+
+            let number = "2403";
+            for (let i = 0; i < 12; i++) {
+                number += Math.floor(Math.random() * 10);
+            }
+
+            const formattedNumber = number.match(/.{1,4}/g).join(' ');
+
+            document.getElementById("cardNumberDisplay").innerText = formattedNumber;
+            document.getElementById("cardHolderDisplay").innerText = nameInput.toUpperCase();
+            document.getElementById("cardName").value = "";
+
+            navigateTo('card-result-view');
+        }
+
+        // Отправка формы эквайринга Сбера
+        function submitSberForm() {
+            const inn = document.getElementById("sberInn").value.trim();
+            const phone = document.getElementById("sberPhone").value.trim();
+
+            if (!inn || !phone) {
+                alert("Заполните ИНН и телефон для продолжения.");
+                return;
+            }
+
+            window.location.href = SBER_REDIRECT_URL;
+        }
+
+        window.onload = function() {
+            startAutoSlider();
+        };
+    </script>
+</body>
+</html>
